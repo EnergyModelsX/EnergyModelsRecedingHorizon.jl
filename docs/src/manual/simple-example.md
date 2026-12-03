@@ -20,6 +20,7 @@ The other examples can be run using
 ```julia
 julia> include(joinpath(exdir, "geography.jl"))
 julia> include(joinpath(exdir, "storage_end_value.jl"))
+julia> include(joinpath(exdir, "storage_end_value_input.jl"))
 ```
 
 ## The code was downloaded with `git clone`

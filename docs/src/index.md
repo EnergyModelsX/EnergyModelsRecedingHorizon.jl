@@ -28,6 +28,7 @@ Depth = 1
 Pages = [
     "how-to/adapt-emx-elem.md",
     "how-to/use-emrh.md",
+    "how-to/use_input_files.md",
 ]
 Depth = 1
 ```

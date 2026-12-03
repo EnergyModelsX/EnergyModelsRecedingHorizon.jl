@@ -10,6 +10,7 @@ using TimeStruct
 using EnergyModelsBase
 using EnergyModelsFlex
 using EnergyModelsGeography
+using EnergyModelsInputs
 using EnergyModelsRecedingHorizon
 
 using JuMP
@@ -33,6 +34,7 @@ links = InterLinks(
     "EnergyModelsBase" => "https://energymodelsx.github.io/EnergyModelsBase.jl/stable/",
     "EnergyModelsGeography" => "https://energymodelsx.github.io/EnergyModelsGeography.jl/stable/",
     "EnergyModelsFlex" => "https://energymodelsx.github.io/EnergyModelsFlex.jl/stable/",
+    "EnergyModelsInputs" => "https://energymodelsx.github.io/EnergyModelsInputs.jl/stable/",
 )
 
 bib = CitationBibliography(joinpath(@__DIR__, "src", "references.bib"))
@@ -49,7 +51,7 @@ makedocs(
     format = Documenter.HTML(;
         prettyurls = get(ENV, "CI", "false") == "true",
         edit_link = "main",
-        assets = String[],
+        assets = ["assets/custom.css"],
         ansicolor = true,
     ),
     modules = [
@@ -63,6 +65,9 @@ makedocs(
         isdefined(Base, :get_extension) ?
         Base.get_extension(EMRH, :EMGPOIExt) :
         EMRH.EMGPOIExt,
+        isdefined(Base, :get_extension) ?
+        Base.get_extension(EMRH, :EMInpExt) :
+        EMRH.EMInpExt,
     ],
     pages = [
         "Home" => "index.md",
@@ -76,6 +81,7 @@ makedocs(
         "How to" => Any[
             "Adapt an EMX element"=>"how-to/adapt-emx-elem.md",
             "Use the package"=>"how-to/use-emrh.md",
+            "Use input files"=>"how-to/use_input_files.md",
         ],
         "Developer notes" => Any[
             "Code structure"=>"dev-notes/code-structure.md",
@@ -91,6 +97,7 @@ makedocs(
                 "library/internals/reset.md",
                 "library/internals/reference-EMGExt.md",
                 "library/internals/reference-POIExt.md",
+                "library/internals/reference-EMInpExt.md",
             ],
         ],
         "References" => "references.md",
