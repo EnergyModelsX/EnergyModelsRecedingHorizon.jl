@@ -5,6 +5,7 @@
 ### `EnergyModelsInputs` extension
 
 * Added the extension `EMInpExt` for reading `RecHorOperationalModel`, `InitData`, `RecedingAccumulating`, and the future values from input files of `EnergyModelsInputs` (requires `EnergyModelsInputs` v0.9), moved from `EnergyModelsInputs`.
+* `TransInitData` of transmission modes is read from the new key `TransInitialData` of `additional_data`, as `InitialData` creates an `InitData`.
 
 ## Version 0.2.6 (2026-11-19)
 

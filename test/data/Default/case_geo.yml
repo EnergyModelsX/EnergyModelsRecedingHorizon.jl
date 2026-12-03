@@ -29,6 +29,21 @@ transmissions:
         OPEX_variable: 0
         OPEX_fixed: 0
         directions: 1
+      linepack:
+        type: PipeLinepackSimple
+        name: linepack
+        inlet: Power
+        outlet: Power
+        consuming: Power
+        consumption_rate: 0
+        capacity: 10
+        loss: 0
+        OPEX_variable: 0
+        OPEX_fixed: 0
+        energy_share: 1
+        additional_data: [TransInitialData]
+        initial_data_value:
+          linepack_stor_level: 5
 future_values:
   snk_type:
     type: TypeFutureValue

@@ -3,7 +3,8 @@ module EMInpExt
 using EnergyModelsBase
 using EnergyModelsRecedingHorizon
 using EnergyModelsInputs
-using EnergyModelsInputs: AbstractCaseData, AbstractElementDesc, map_type, match_node
+using EnergyModelsInputs:
+    AbstractCaseData, AbstractElementDesc, EXTDATA_MAP, map_type, match_node
 using TimeStruct
 
 using CSV
@@ -21,7 +22,8 @@ include("functions.jl")
 const FUTURE_VALUE_MAP = Dict{String,Any}()
 
 function __init__()
-    EMInp.EXTDATA_MAP["InitialData"] = InitData
+    EXTDATA_MAP["InitialData"] = InitData
+    EXTDATA_MAP["TransInitialData"] = TransInitData
     EMInp.STORAGEBEHAVIOR_MAP["RecedingAccumulating"] = RecedingAccumulating
 
     FUTURE_VALUE_MAP["TypeFutureValue"] = TypeFutureValue

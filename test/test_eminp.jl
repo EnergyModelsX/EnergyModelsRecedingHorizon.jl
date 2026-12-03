@@ -281,10 +281,34 @@
             @test isa(stor_geo, RefStorage{RecedingAccumulating})
             @test data_init(stor_geo).init_val_dict == Dict(:stor_level => 20)
 
+            # Test that the transmission mode receives the transmission initial data
+            # - EMInp.create_single_data(data_type::Type{TransInitData}, element_type, element_data::Dict, case_data::AbstractCaseData, modeltype::RecHorOperationalModel)
+            ℳ = modes(get_transmissions(case_geo))
+            tm = only(filter(mode -> isa(mode, PipeLinepackSimple), ℳ))
+            @test isa(data_init(tm), TransInitData)
+            @test data_init(tm).init_val_dict == Dict(:linepack_stor_level => 5)
+
+            # Test that the transmission initial data is ignored with a warning in other
+            # models
+            # - EMInp.create_single_data(data_type::Type{TransInitData}, element_type, element_data::Dict, case_data::AbstractCaseData, modeltype::EnergyModel)
+            msg =
+                "The extension data `TransInitialData` is only used with a " *
+                "`RecHorOperationalModel`. It is ignored for the model type " *
+                "`OperationalModel`."
+            case_op, _ = @test_logs (:warn, msg) match_mode = :any setup_case(
+                dir,
+                OperationalModel,
+                𝒯,
+                GeoBaseCase("case_geo"),
+            )
+            ℳᵒᵖ = modes(get_transmissions(case_op))
+            tm_op = only(filter(mode -> isa(mode, PipeLinepackSimple), ℳᵒᵖ))
+            @test !any(isa(data, TransInitData) for data ∈ EMG.mode_data(tm_op))
+
             # Test the objective value of the case
             m = run_model(case_geo, modeltype_geo, optimizer)
             @test termination_status(m) == MOI.OPTIMAL
-            @test objective_value(m) ≈ 5 atol = TEST_ATOL
+            @test objective_value(m) ≈ 10 atol = TEST_ATOL
 
             # Test that a `TypeFutureValue` uses the areas with the key `element`
             # - EMInpExt.create_single_future_value(fv_type::Type{TypeFutureValue}, id, fv_data::Dict, 𝒳ᵛᵉᶜ::Vector{Vector}, case_data::AbstractCaseData, storyline::AbstractStoryline, modeltype::EnergyModel)
