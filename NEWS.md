@@ -1,5 +1,11 @@
 # Release notes
 
+## Unversioned
+
+### `EnergyModelsInputs` extension
+
+* Added the extension `EMInpExt` for reading `RecHorOperationalModel`, `InitData`, `RecedingAccumulating`, and the future values from input files of `EnergyModelsInputs` (requires `EnergyModelsInputs` v0.9), moved from `EnergyModelsInputs`.
+
 ## Version 0.2.6 (2026-11-19)
 
 ### Partitions in `ExtensionData` and `TransmissionMode`s

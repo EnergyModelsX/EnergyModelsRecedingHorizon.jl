@@ -1,0 +1,37 @@
+areas:
+  area_a:
+    type: RefArea
+    latitude: 59.9
+    longitude: 10.8
+    techs:
+      source:
+        <<: *default_source
+  area_b:
+    type: RefArea
+    latitude: 63.4
+    longitude: 10.4
+    techs:
+      demand:
+        <<: *default_demand
+      storage:
+        <<: *default_storage
+transmissions:
+  area_a-area_b:
+    from: area_a
+    to: area_b
+    modes:
+      power_line:
+        type: RefStatic
+        name: power_line
+        resource: Power
+        capacity: 10
+        loss: 0
+        OPEX_variable: 0
+        OPEX_fixed: 0
+        directions: 1
+future_values:
+  snk_type:
+    type: TypeFutureValue
+    element_type: RefSink
+    future_value:
+      cap_use: 1

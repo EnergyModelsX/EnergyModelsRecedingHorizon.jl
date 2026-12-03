@@ -1,6 +1,7 @@
 using EnergyModelsRecedingHorizon
 using EnergyModelsBase
 using EnergyModelsGeography
+using EnergyModelsInputs
 using HiGHS
 using JuMP
 using Test
@@ -14,12 +15,14 @@ using Logging
 const EMRH = EnergyModelsRecedingHorizon
 const EMB = EnergyModelsBase
 const EMG = EnergyModelsGeography
+const EMInp = EnergyModelsInputs
 const TS = TimeStruct
 const POI = ParametricOptInterface
 
 # Declare shortcut to the extension for simplified testing
 const POIExt = Base.get_extension(EMRH, :POIExt)
 const EMGExt = Base.get_extension(EMRH, :EMGExt)
+const EMInpExt = Base.get_extension(EMRH, :EMInpExt)
 
 # Set a tolerance which can be used in the following
 const TEST_ATOL = 1e-6
@@ -61,6 +64,10 @@ include("utils.jl")
 
     @testset "RecedingHorizon | Geography" begin
         include("test_emg.jl")
+    end
+
+    @testset "RecedingHorizon | Input processing" begin
+        include("test_eminp.jl")
     end
 
     @testset "RecedingHorizon | Examples" begin

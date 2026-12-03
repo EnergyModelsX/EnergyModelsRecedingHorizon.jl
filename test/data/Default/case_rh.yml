@@ -1,0 +1,45 @@
+techs:
+  source:
+    <<: *default_source
+  demand:
+    <<: *default_demand
+  storage:
+    <<: *default_storage
+links:
+  source-storage:
+    <<: *default_direct
+    from: source
+    to: storage
+  source-demand:
+    <<: *default_direct
+    from: source
+    to: demand
+  storage-demand:
+    <<: *default_direct
+    from: storage
+    to: demand
+future_values:
+  src_type:
+    type: TypeFutureValue
+    element_type: RefSource
+    future_value:
+      cap_use: -2
+  time_0:
+    type: StorageValueCuts
+    time: 0
+    weight: 1
+    cuts:
+      - coefficients:
+          storage: -50
+        bound: 0
+      - coefficients:
+          storage: -40
+        bound: 250
+  time_4:
+    type: StorageValueCuts
+    time: 4
+    weight: 1
+    time_weight: 0.5
+    cuts:
+      coefficients: Default/cuts_coeffs.csv
+      bounds: Default/cuts_bounds.csv

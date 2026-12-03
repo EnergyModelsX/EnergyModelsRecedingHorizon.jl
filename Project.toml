@@ -14,10 +14,12 @@ TimeStruct = "f9ed5ce0-9f41-4eaa-96da-f38ab8df101c"
 [weakdeps]
 ParametricOptInterface = "0ce4ce61-57bf-432b-a095-efac525d185e"
 EnergyModelsGeography = "3f775d88-a4da-46c4-a2cc-aa9f16db6708"
+EnergyModelsInputs = "f190300a-855a-48ab-be64-39eb4dc6a2a2"
 
 [extensions]
 POIExt = "ParametricOptInterface"
 EMGExt = "EnergyModelsGeography"
+EMInpExt = "EnergyModelsInputs"
 EMGPOIExt = ["EnergyModelsGeography", "ParametricOptInterface"]
 
 [compat]
@@ -26,6 +28,7 @@ CSV = "0.10.15"
 DataFrames = "1.7.0"
 EnergyModelsBase = "0.10"
 EnergyModelsGeography = "0.12"
+EnergyModelsInputs = "0.9"
 JuMP = "1.24"
 ParametricOptInterface = "0.9"
 TimeStruct = "0.9.12"

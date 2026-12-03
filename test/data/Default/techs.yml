@@ -1,0 +1,32 @@
+default_source: &default_source
+  type: RefSource
+  capacity: 10
+  OPEX_variable: 10
+  OPEX_fixed: 0
+  output:
+    Power: 1
+default_demand: &default_demand
+  type: RefSink
+  capacity: 5
+  penalty_surplus: 0
+  penalty_deficit: 1000
+  input:
+    Power: 1
+default_storage: &default_storage
+  type: RefStorage
+  storage_behavior: RecedingAccumulating
+  charge_parameters_type: StorCap
+  charge_capacity: 10
+  level_parameters_type: StorCap
+  level_capacity: 100
+  resource_stored: Power
+  input:
+    Power: 1
+  output:
+    Power: 1
+  additional_data: [InitialData]
+  initial_data_value:
+    stor_level: 20
+default_direct: &default_direct
+  type: Direct
+  formulation: Linear
