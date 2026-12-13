@@ -1,5 +1,14 @@
 # Release notes
 
+## Version 0.2.7 (2026-12-13)
+
+### `EnergyModelsInputs` extension
+
+* Added the extension `EMInpExt` for reading `RecHorOperationalModel`, `InitData`, `RecedingAccumulating`, and the future values from input files of `EnergyModelsInputs` (requires `EnergyModelsInputs` v0.9), moved from `EnergyModelsInputs`.
+* `TransInitData` of transmission modes is read from the new key `TransInitialData` of `additional_data`, as `InitialData` creates an `InitData`.
+* Future values receive the elements given by the field `element`, so that new future value types can use all elements registered in `ELEMENT_MAP` of `EnergyModelsInputs`.
+* The functions `create_future_values` and `create_single_future_value` receive the vector of all element vectors instead of the nodes, and `create_stor_val_cuts` no longer receives the future value data.
+
 ## Version 0.2.6 (2026-11-19)
 
 ### Partitions in `ExtensionData` and `TransmissionMode`s

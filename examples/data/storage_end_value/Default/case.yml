@@ -1,0 +1,66 @@
+techs:
+  source_el:
+    type: RefSource
+    capacity: 10
+    OPEX_variable: Default/time_series/price_el_src.csv
+    OPEX_fixed: 0
+    output:
+      power: 1
+  demand_el:
+    type: RefSink
+    capacity: 0
+    input:
+      power: 1
+    penalty_surplus: Default/time_series/profit_el_snk.csv
+    penalty_deficit: 100
+  storage:
+    type: RefStorage
+    storage_behavior: RecedingAccumulating
+    charge_parameters_type: StorCap
+    level_parameters_type: StorCap
+    charge_capacity: 10
+    level_capacity: 100
+    resource_stored: power
+    input:
+      power: 1
+    output:
+      power: 1
+    additional_data: ["InitialData"]
+    initial_data_value:
+      stor_level: 40
+
+future_values:
+  time_0:
+    type: StorageValueCuts
+    time: 0
+    weight: 1
+    time_weight: 0
+    cuts:
+      coefficients: "Default/stor_cuts/cut_0_coeffs.csv"
+      bounds: "Default/stor_cuts/cut_0_bounds.csv"
+  time_24:
+    type: StorageValueCuts
+    time: 24
+    weight: 1
+    cuts:
+      - coefficients:
+          storage: -100
+        bound: 0
+      - coefficients:
+          storage: -80
+        bound: 700
+      - coefficients:
+          storage: -60
+        bound: 2100
+      - coefficients:
+          storage: -40
+        bound: 3920
+      - coefficients:
+          storage: -20
+        bound: 6020
+      - coefficients:
+          storage: -10
+        bound: 7280
+      - coefficients:
+          storage: 0
+        bound: 8680

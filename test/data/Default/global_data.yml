@@ -1,0 +1,5 @@
+emission_limit:
+  CO₂: 100
+emission_price:
+  CO₂: 0
+co2_instance: CO₂
